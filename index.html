@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+  <!-- auth-gateway:start -->
+  <style>html.auth-pending{visibility:hidden}</style>
+  <script>document.documentElement.classList.add("auth-pending")</script>
+  <script src="https://site-auth-gateway.cloudflare-authgateway.workers.dev/auth-check.js" data-site="FSG2300AlarmHelp" defer></script>
+  <!-- auth-gateway:end -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FSG-2300 異警故障排除查詢系統</title>
