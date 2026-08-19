@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FSG-2300 異警故障排除查詢系統</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────── -->
+  <header>
+    <h1 id="headerTitle">
+      FSG-2300 &nbsp;異警故障排除查詢系統&nbsp;/&nbsp;Alarm Troubleshooting System
+    </h1>
+  </header>
+
+  <!-- ── Search bar ─────────────────────────────────────────────── -->
+  <section class="search-bar">
+    <label id="labelCode" for="selInt">警報號碼 (Alarm No.) :</label>
+
+    <div class="code-group">
+      <select id="selInt"></select>
+      <span class="dot">.</span>
+      <select id="selBit"></select>
+    </div>
+
+    <button id="btnHelp" onclick="searchAlarm()">Help</button>
+
+    <div class="lang-group">
+      <label class="radio-label">
+        <input type="radio" name="lang" value="zh" checked onchange="onLangChange()" />
+        繁體中文
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="lang" value="zhs" onchange="onLangChange()" />
+        简体中文
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="lang" value="en" onchange="onLangChange()" />
+        English
+      </label>
+    </div>
+  </section>
+
+  <!-- ── Result panel ───────────────────────────────────────────── -->
+  <section id="result" class="result hidden">
+
+    <div class="result-header">
+      <span id="lblCode" class="result-code"></span>
+      <span id="lblCategory" class="result-category"></span>
+    </div>
+
+    <div class="result-desc" id="lblDesc"></div>
+
+    <div class="panels">
+      <div class="panel panel-cause">
+        <div class="panel-title" id="titleCause">發生原因 (Causes)</div>
+        <ol id="listCause"></ol>
+      </div>
+      <div class="panel panel-solution">
+        <div class="panel-title" id="titleSolution">故障排除步驟 (Solutions)</div>
+        <ol id="listSolution"></ol>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── Loading indicator ──────────────────────────────────────── -->
+  <div id="loading" class="loading">載入中 / Loading…</div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
